@@ -38,4 +38,14 @@ model User {
   profileImage String?
   bio       String
   isVerified String  @default("No")
+  refreshTokens RefreshToken[]
+}
+
+model RefreshToken{
+  id        String   @id @default(cuid())
+  token     String   @unique
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+  expiresAt DateTime
 }
