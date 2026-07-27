@@ -1,5 +1,5 @@
 import express from 'express';
-import { register } from '../controllers/authController.js'; 
+import { register, login, refresh, logout } from '../controllers/authController.js'; 
 // Note: Adjust the import path above if your folders are structured differently
 
 const router = express.Router();
@@ -10,5 +10,16 @@ const router = express.Router();
  * @access  Public
  */
 router.post('/register', register);
+
+/**
+ * @route   POST /api/auth/login
+ * @desc    Log in an existing user
+ * @access  Public
+ */
+router.post('/login', login);
+
+router.post('/refresh', refresh);
+
+router.post('/logout', logout);
 
 export default router;
